@@ -1,0 +1,27 @@
+<html>
+<body>
+
+<script>
+// Pega o nome da pessoa na URL: ?nome=Fulano
+const params = new URLSearchParams(window.location.search);
+const nome = params.get("nome") || "Um usuário";
+
+// Dispara mensagem no Slack
+fetch("https://hooks.slack.com/services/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", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    text: ${nome} acabou de gerar um lead na Workers!
+  })
+});
+
+// Redireciona em 300ms
+setTimeout(() => {
+  window.location.href = "https://google.com"; // Troque pela sua página real de agradecimento
+}, 300);
+</script>
+
+<h1>Carregando...</h1>
+
+</body>
+</html>
